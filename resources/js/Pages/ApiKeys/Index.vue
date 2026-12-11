@@ -24,6 +24,14 @@
                     >
                         <p class="font-bold">{{ apiKey.name }}</p>
                         <p class="text-sm text-gray-600">{{ apiKey.key }}</p>
+                        <p class="mt-2">
+                            <Link
+                                :href="route('api-keys.edit', { api_key: apiKey.uuid })"
+                                class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
+                            >
+                                Modifier
+                            </Link>
+                        </p>
                     </div>
                 </div>
             </div>

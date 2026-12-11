@@ -61,7 +61,13 @@ class ApiKeyController extends Controller
      */
     public function edit(ApiKey $apiKey)
     {
-        //
+        if ($apiKey->user_id !== request()->user()->id) {
+            abort(403);
+        }
+
+        return Inertia::render('ApiKeys/Edit', [
+            'apiKey' => $apiKey,
+        ]);
     }
 
     /**
@@ -69,7 +75,18 @@ class ApiKeyController extends Controller
      */
     public function update(Request $request, ApiKey $apiKey)
     {
-        //
+        if ($apiKey->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+        ]);
+
+        $apiKey->name = $request->name;
+        $apiKey->save();
+
+        return redirect()->route('api-keys.index');
     }
 
     /**
