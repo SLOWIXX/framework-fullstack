@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ApiKey;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class ApiKeyController extends Controller
@@ -25,7 +26,7 @@ class ApiKeyController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('ApiKeys/Create');
     }
 
     /**
@@ -33,7 +34,18 @@ class ApiKeyController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+        ]);
+
+        ApiKey::create([
+            'uuid' => 'key-' . Str::uuid(),
+            'user_id' => $request->user()->id,
+            'name' => $request->name,
+            'key' => Str::random(64),
+        ]);
+
+        return redirect()->route('api-keys.index');
     }
 
     /**
