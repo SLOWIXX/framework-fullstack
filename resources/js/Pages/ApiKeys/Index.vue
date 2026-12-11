@@ -31,6 +31,15 @@
                             >
                                 Modifier
                             </Link>
+                            <Link
+                                :href="route('api-keys.destroy', { api_key: apiKey.uuid })"
+                                class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
+                                as="button"
+                                method="delete"
+                                preserve-scroll
+                            >
+                                Supprimer
+                            </Link>
                         </p>
                     </div>
                 </div>

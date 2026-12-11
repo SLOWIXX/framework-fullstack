@@ -94,6 +94,12 @@ class ApiKeyController extends Controller
      */
     public function destroy(ApiKey $apiKey)
     {
-        //
+        if ($apiKey->user_id !== request()->user()->id) {
+            abort(403);
+        }
+
+        $apiKey->delete();
+
+        return redirect()->back();
     }
 }
