@@ -18,6 +18,7 @@ class ApiKeyController extends Controller
 
         return Inertia::render('ApiKeys/Index', [
             'apiKeys' => $apiKeys,
+            'newKey' => session('newKey'),
         ]);
     }
 
@@ -38,14 +39,17 @@ class ApiKeyController extends Controller
             'name' => ['required', 'string', 'max:255'],
         ]);
 
+        $uuid = 'key-' . Str::uuid();
+        $key = Str::random(64);
+
         ApiKey::create([
-            'uuid' => 'key-' . Str::uuid(),
+            'uuid' => $uuid,
             'user_id' => $request->user()->id,
             'name' => $request->name,
-            'key' => Str::random(64),
+            'key' => hash('sha256', $key),
         ]);
 
-        return redirect()->route('api-keys.index');
+        return redirect()->route('api-keys.index')->with('newKey', ['uuid' => $uuid, 'key' => $key]);
     }
 
     /**

@@ -17,7 +17,7 @@ class CheckApiKey
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $apiKey = ApiKey::where('key', $request->header('x-api-key'))->first();
+        $apiKey = ApiKey::where('key', hash('sha256', $request->header('x-api-key', '')))->first();
 
         if (! $apiKey) {
             abort(401, 'Clé API invalide.');

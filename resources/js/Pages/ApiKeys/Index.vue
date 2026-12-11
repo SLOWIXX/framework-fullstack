@@ -23,7 +23,12 @@
                         class="mb-4"
                     >
                         <p class="font-bold">{{ apiKey.name }}</p>
-                        <p class="text-sm text-gray-600">{{ apiKey.key }}</p>
+                        <p
+                            v-if="newKey && newKey.uuid === apiKey.uuid"
+                            class="mt-2 p-2 bg-green-100 rounded text-sm break-all"
+                        >
+                            {{ newKey.key }}
+                        </p>
                         <p class="mt-2">
                             <Link
                                 :href="route('api-keys.edit', { api_key: apiKey.uuid })"
@@ -55,6 +60,7 @@
         name: 'Index',
         props: {
             apiKeys: Array,
+            newKey: Object,
         },
         components: {
             AppLayout,
