@@ -1,0 +1,38 @@
+<template>
+    <AppLayout title="Clés API">
+        <template #header>
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+                Clés API
+            </h2>
+        </template>
+
+        <div class="py-12">
+            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+                <div class="bg-white shadow-xl sm:rounded-lg p-6">
+                    <div
+                        v-for="apiKey in apiKeys"
+                        :key="apiKey.uuid"
+                        class="mb-4"
+                    >
+                        <p class="font-bold">{{ apiKey.name }}</p>
+                        <p class="text-sm text-gray-600">{{ apiKey.key }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </AppLayout>
+</template>
+
+<script>
+    import AppLayout from '@/Layouts/AppLayout.vue';
+
+    export default {
+        name: 'Index',
+        props: {
+            apiKeys: Array,
+        },
+        components: {
+            AppLayout,
+        },
+    }
+</script>
